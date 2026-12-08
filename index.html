@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f2544">
-<title>DOCAS CD — Controle de produtividade CD &amp; Fabrica Manaus</title>
+<title>DOCAS CD — Controle de produtividade CD &amp; Fábrica Manaus</title>
 <style>
 :root{
   --pri:#0f2544;--pri2:#1d4ed8;--acc:#0284c7;--bg:#f1f5f9;--card:#ffffff;--line:#cbd5e1;
@@ -133,6 +133,16 @@ main{max-width:1180px;margin:0 auto;padding:14px}
   box-shadow:0 10px 28px #0005;pointer-events:none;border:1px solid #334155
 }
 
+
+/* CONFIRMAÇÃO DE REGISTRO */
+.confirmCard{width:min(650px,100%)}
+.confirmHero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:12px}
+.confirmHero strong{font-size:20px;color:#0f2544}.centerBadge{padding:7px 12px;border-radius:999px;color:#fff;font-weight:900}.center-CD{background:#1d4ed8}.center-FABRICA{background:#15803d}.center-G5{background:#7c3aed}
+.confirmGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.confirmItem{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px}.confirmItem.important{border-color:#93c5fd;background:#eff6ff}.confirmItem span{display:block;font-size:10px;text-transform:uppercase;font-weight:800;color:#64748b}.confirmItem strong{display:block;margin-top:3px;color:#0f172a;overflow-wrap:anywhere}.confirmWide{grid-column:1/-1}
+.confirmWarnings{margin-top:12px;padding:10px 12px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:10px;font-weight:700;font-size:12px}.confirmWarnings div+div{margin-top:5px}
+.confirmActions{display:flex;justify-content:flex-end;gap:9px;position:sticky;bottom:-16px;background:#fff;padding:14px 0 2px;margin-top:14px;border-top:1px solid #e2e8f0}
+@media(max-width:600px){.confirmCard{height:min(92vh,760px);display:flex;flex-direction:column}.confirmCard .modalBody{flex:1}.confirmGrid{grid-template-columns:1fr}.confirmWide{grid-column:auto}.confirmActions{display:grid;grid-template-columns:1fr 1fr}.confirmActions .btn{min-height:46px}}
+
 /* MODAL / FICHA RESUMEN DE OPERACIÓN (VISUAL PARA CAPTURA) */
 .modalBack{
   position:fixed;inset:0;z-index:70;background:#0f172a88;backdrop-filter:blur(2px);
@@ -251,7 +261,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 .legDot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
 
 /* COMPARATIVA CD VS FABRICA */
-.areaCompGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.areaCompGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .areaCard{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc;cursor:pointer;transition:.15s}
 .areaCard:hover{border-color:var(--pri2)}
 .areaCard.selected{background:#eff6ff;border-color:var(--pri2)}
@@ -310,16 +320,15 @@ main{max-width:1180px;margin:0 auto;padding:14px}
   <div class="loginCard">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <div class="brand">DOCAS CD</div>
-      <button id="loginLang" type="button" class="pill" style="color:var(--pri);border-color:var(--line)">ES / PT</button>
     </div>
-    <p class="sub" data-t="sub">Controle de produtividade CD &amp; Fabrica Manaus</p>
+    <p class="sub" data-t="sub">Controle de produtividade CD &amp; Fábrica Manaus</p>
     <form id="loginForm">
       <div class="field">
-        <label data-t="user">Usuario</label>
+        <label data-t="user">Usuário</label>
         <input id="loginUser" required autocomplete="username">
       </div>
       <div class="field">
-        <label data-t="pass">Contraseña</label>
+        <label data-t="pass">Senha</label>
         <input id="loginPass" type="password" required autocomplete="current-password">
       </div>
       <button id="loginBtn" type="submit" class="btn full" data-t="enter">Entrar</button>
@@ -332,18 +341,17 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 <div id="app" class="hidden">
   <div id="pendingBanner" class="banner hidden">
     <span id="pendingCount"></span>
-    <button id="retryBtn" type="button" class="btn sm" data-t="retry">Enviar ahora</button>
+    <button id="retryBtn" type="button" class="btn sm" data-t="retry">Enviar agora</button>
   </div>
 
   <header class="top">
     <div>
-      <h1>DOCAS CD <span class="ymsTag">Controle de produtividade CD &amp; Fabrica Manaus</span></h1>
+      <h1>DOCAS CD <span class="ymsTag">Controle de produtividade CD &amp; Fábrica Manaus</span></h1>
       <small id="userLabel"></small>
     </div>
     <div class="topBtns">
-      <button id="langBtn" type="button" class="pill">ES / PT</button>
       <button id="refreshBtn" type="button" class="pill" title="Actualizar">↻</button>
-      <button id="logoutBtn" type="button" class="pill" data-t="exit">Salir</button>
+      <button id="logoutBtn" type="button" class="pill" data-t="exit">Sair</button>
     </div>
   </header>
 
@@ -353,22 +361,23 @@ main{max-width:1180px;margin:0 auto;padding:14px}
       <form id="newForm">
         <div class="card">
           <div class="cardTitle">
-            <span data-t="newReg">Nuevo Registro</span>
+            <span data-t="newReg">Novo registro</span>
             <small id="syncInfo" style="font-weight:400;font-size:11px;color:var(--mut)"></small>
           </div>
 
           <div class="field">
             <label data-t="area">Área / Expedição *</label>
-            <div class="chips" data-target="expedicao">
-              <button type="button" class="chipBtn active" data-val="CD">CD</button>
-              <button type="button" class="chipBtn" data-val="FABRICA">FÁBRICA</button>
-            </div>
-            <input type="hidden" name="expedicao" value="CD" required>
+            <select name="expedicao" id="expedicaoSelect" required>
+              <option value="" selected disabled>Selecione o centro</option>
+              <option value="CD">CD</option>
+              <option value="FABRICA">FÁBRICA</option>
+              <option value="G5">G5</option>
+            </select>
           </div>
 
           <div class="row2">
             <div class="field">
-              <label data-t="date">Fecha *</label>
+              <label data-t="date">Data *</label>
               <input name="data" type="date" required>
             </div>
             <div class="field">
@@ -383,31 +392,31 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 
           <div class="row2">
             <div class="field">
-              <label data-t="dock">Doca / Muelle *</label>
+              <label data-t="dock">Doca *</label>
               <input name="doca" maxlength="30" required>
             </div>
             <div class="field">
-              <label data-t="op">Operación *</label>
+              <label data-t="op">Operação *</label>
               <select name="operacao" required>
-                <option value="Recebimento" data-es="Recepción" data-pt="Recebimento">Recepción</option>
-                <option value="Expedicao" data-es="Expedición" data-pt="Expedição">Expedición</option>
-                <option value="Transferencia" data-es="Transferencia" data-pt="Transferência">Transferencia</option>
-                <option value="Devolucao" data-es="Devolución" data-pt="Devolução">Devolución</option>
+                <option value="Recebimento" data-es="Recepción" data-pt="Recebimento">Recebimento</option>
+                <option value="Expedicao" data-es="Expedición" data-pt="Expedição">Expedição</option>
+                <option value="Transferencia" data-es="Transferencia" data-pt="Transferência">Transferência</option>
+                <option value="Devolucao" data-es="Devolución" data-pt="Devolução">Devolução</option>
                 <option value="Carrossel">Carrossel</option>
-                <option value="Outro" data-es="Otro" data-pt="Outro">Otro</option>
+                <option value="Outro" data-es="Otro" data-pt="Outro">Outro</option>
               </select>
             </div>
           </div>
 <div class="row2">
             <div class="field">
-              <label data-t="plate">Placa / Vehículo *</label>
+              <label data-t="plate">Placa / Veículo *</label>
               <div class="inline">
                 <input name="placa" maxlength="25" required>
                 <button type="button" id="btnInterno" class="btn sec">INTERNO</button>
               </div>
             </div>
             <div class="field">
-              <label data-t="vehType">Tipo de Vehículo *</label>
+              <label data-t="vehType">Tipo de Veículo *</label>
               <select name="vehiculo" required>
                 <option value="CNTRN">CNTRN</option>
                 <option value="CARRETA">CARRETA</option>
@@ -421,28 +430,28 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 
           <div class="row2">
             <div class="field">
-              <label data-t="start">Inicio *</label>
+              <label data-t="start">Início *</label>
               <div class="inline">
                 <input name="inicio" type="time" required>
-                <button type="button" class="btn sec nowBtn" data-t="now">Ahora</button>
+                <button type="button" class="btn sec nowBtn" data-t="now">Agora</button>
               </div>
             </div>
             <div class="field">
               <label data-t="end">Fin</label>
               <div class="inline">
                 <input name="fim" type="time">
-                <button type="button" class="btn sec nowBtn" data-t="now">Ahora</button>
+                <button type="button" class="btn sec nowBtn" data-t="now">Agora</button>
               </div>
             </div>
           </div>
 
           <div class="row2">
             <div class="field">
-              <label data-t="workers">Personas *</label>
+              <label data-t="workers">Pessoas *</label>
               <input name="colaboradores" type="number" min="1" step="1" value="1" required>
             </div>
             <div class="field">
-              <label data-t="vol">Volumen (Cajas/Un.)</label>
+              <label data-t="vol">Volume (Caixas/Un.)</label>
               <input name="volume" type="number" min="0" step="0.01">
             </div>
           </div>
@@ -450,7 +459,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
           <div class="field">
             <label>Status *</label>
             <select name="status" required>
-              <option value="Concluido" data-es="Concluido" data-pt="Concluído">Concluido</option>
+              <option value="Concluido" data-es="Concluido" data-pt="Concluído">Concluído</option>
               <option value="Em operacao" data-es="En operación" data-pt="Em operação">En operación</option>
               <option value="Aguardando" data-es="Aguardando" data-pt="Aguardando">Aguardando</option>
               <option value="Parado" data-es="Parado" data-pt="Parado">Parado</option>
@@ -470,17 +479,17 @@ main{max-width:1180px;margin:0 auto;padding:14px}
           </div>
 
           <div class="field">
-            <label data-t="notes">Observaciones</label>
+            <label data-t="notes">Observações</label>
             <textarea name="observacoes" maxlength="250"></textarea>
           </div>
 
           <div class="summaryBox">
-            <div><span data-t="tOcup">Tiempo</span><b id="rtTime">0Min</b></div>
+            <div><span data-t="tOcup">Tempo</span><b id="rtTime">0Min</b></div>
             <div><span>HH</span><b id="rtHH">0,00</b></div>
             <div><span>Vol / HH</span><b id="rtProd">0,00</b></div>
           </div>
 
-          <button id="saveBtn" type="submit" class="btn full ok" data-t="save">Guardar en Sheets</button>
+          <button id="saveBtn" type="submit" class="btn full ok" data-t="save">Salvar no Sheets</button>
         </div>
       </form>
     </section>
@@ -488,7 +497,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
     <!-- PANTALLA 2: EN PATIO -->
     <section id="tabYard" class="page">
       <div class="cardTitle" style="padding:0 4px">
-        <span data-t="openOps">En Patio / Abiertas</span>
+        <span data-t="openOps">No pátio / Abertas</span>
         <span class="badge" id="yardCount">0</span>
       </div>
       <div id="yardList"></div>
@@ -498,37 +507,38 @@ main{max-width:1180px;margin:0 auto;padding:14px}
     <section id="tabKpis" class="page">
       <div class="biBanner">
         <div>
-          <h2 data-t="biHead">Controle de produtividade CD &amp; Fabrica Manaus</h2>
+          <h2 data-t="biHead">Controle de produtividade CD &amp; Fábrica Manaus</h2>
           <p data-t="biSub">Haz clic en cualquier tarjeta, doca o barra para cruzar filtros en vivo · Toca una fila de la tabla para ver su ficha completa</p>
         </div>
-        <button id="clearFiltersBtn" type="button" class="btn sm" style="background:#ffffff22;border:1px solid #ffffff55" data-t="clearF">Limpiar Filtros</button>
+        <button id="clearFiltersBtn" type="button" class="btn sm" style="background:#ffffff22;border:1px solid #ffffff55" data-t="clearF">Limpar filtros</button>
       </div>
 
       <!-- PANEL DE FILTROS -->
       <div class="card">
         <div class="presetBar">
           <span style="font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase" data-t="quickRange">Período rápido:</span>
-          <button type="button" class="presetBtn" data-range="TODAY" data-t="rToday">Hoy</button>
-          <button type="button" class="presetBtn" data-range="7D" data-t="r7d">Últimos 7 días</button>
-          <button type="button" class="presetBtn" data-range="MONTH" data-t="rMonth">Este mes</button>
-          <button type="button" class="presetBtn active" data-range="ALL" data-t="rAll">Todo el historial</button>
+          <button type="button" class="presetBtn" data-range="TODAY" data-t="rToday">Hoje</button>
+          <button type="button" class="presetBtn" data-range="7D" data-t="r7d">Últimos 7 dias</button>
+          <button type="button" class="presetBtn" data-range="MONTH" data-t="rMonth">Este mês</button>
+          <button type="button" class="presetBtn active" data-range="ALL" data-t="rAll">Tudo</button>
         </div>
 
         <div class="row7">
           <div class="field" style="margin-bottom:2px">
-            <label data-t="fStart">Data Inicio</label>
+            <label data-t="fStart">Data inicial</label>
             <input id="kDateStart" type="date">
           </div>
           <div class="field" style="margin-bottom:2px">
-            <label data-t="fEnd">Data Fin</label>
+            <label data-t="fEnd">Data final</label>
             <input id="kDateEnd" type="date">
           </div>
           <div class="field" style="margin-bottom:2px">
             <label data-t="fArea">Área</label>
             <select id="kArea">
-              <option value="" data-es="Todas" data-pt="Todas">Todas</option>
+              <option value="">Todos</option>
               <option value="CD">CD</option>
-              <option value="FABRICA">FABRICA</option>
+              <option value="FABRICA">FÁBRICA</option>
+              <option value="G5">G5</option>
             </select>
           </div>
           <div class="field" style="margin-bottom:2px">
@@ -544,16 +554,16 @@ main{max-width:1180px;margin:0 auto;padding:14px}
             <label data-t="fOp">Operación</label>
             <select id="kOp">
               <option value="" data-es="Todas" data-pt="Todas">Todas</option>
-              <option value="Recebimento" data-es="Recepción" data-pt="Recebimento">Recepción</option>
-              <option value="Expedicao" data-es="Expedición" data-pt="Expedição">Expedición</option>
-              <option value="Transferencia" data-es="Transferencia" data-pt="Transferência">Transferencia</option>
-              <option value="Devolucao" data-es="Devolución" data-pt="Devolução">Devolución</option>
+              <option value="Recebimento" data-es="Recepción" data-pt="Recebimento">Recebimento</option>
+              <option value="Expedicao" data-es="Expedición" data-pt="Expedição">Expedição</option>
+              <option value="Transferencia" data-es="Transferencia" data-pt="Transferência">Transferência</option>
+              <option value="Devolucao" data-es="Devolución" data-pt="Devolução">Devolução</option>
               <option value="Carrossel">Carrossel</option>
-              <option value="Outro" data-es="Otro" data-pt="Outro">Otro</option>
+              <option value="Outro" data-es="Otro" data-pt="Outro">Outro</option>
             </select>
           </div>
           <div class="field" style="margin-bottom:2px">
-            <label data-t="fVeh">Vehículo</label>
+            <label data-t="fVeh">Veículo</label>
             <select id="kVeh">
               <option value="" data-es="Todos" data-pt="Todos">Todos</option>
               <option value="CNTRN">CNTRN</option>
@@ -568,7 +578,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
             <label>Status</label>
             <select id="kStatus">
               <option value="" data-es="Todos" data-pt="Todos">Todos</option>
-              <option value="Concluido">Concluido</option>
+              <option value="Concluido">Concluído</option>
               <option value="Em operacao">Em operação</option>
               <option value="Aguardando">Aguardando</option>
               <option value="Parado">Parado</option>
@@ -581,10 +591,10 @@ main{max-width:1180px;margin:0 auto;padding:14px}
       <!-- 8 TARJETAS KPI INTERACTIVAS CON TOOLTIPS -->
       <div class="kpiGrid" id="kpiCards"></div>
 
-      <!-- COMPARATIVA CD VS FÁBRICA -->
+      <!-- COMPARATIVA CD VS FÁBRICA VS G5 -->
       <div class="card">
         <div class="cardTitle">
-          <span><span data-t="areaCompTitle">Comparativa Operativa: CD vs FÁBRICA</span> <span class="tipIcon" data-tip-es="Compara volumen, Horas-Hombre (HH) y productividad Vol/HH entre CD y FÁBRICA. Haz clic en una tarjeta para filtrar." data-tip-pt="Compara volume, Horas-Homem (HH) e produtividade Vol/HH entre CD e FÁBRICA. Clique em um cartão para filtrar.">ⓘ</span></span>
+          <span><span data-t="areaCompTitle">Comparativo Operacional: CD vs FÁBRICA vs G5</span> <span class="tipIcon" data-tip-es="Compara volumen, Horas-Hombre (HH) y productividad Vol/HH entre CD, FÁBRICA y G5. Haz clic en una tarjeta para filtrar." data-tip-pt="Compara volume, Horas-Homem (HH) e produtividade Vol/HH entre CD, FÁBRICA e G5. Clique em um cartão para filtrar.">ⓘ</span></span>
         </div>
         <div id="areaCompBox" class="areaCompGrid"></div>
       </div>
@@ -592,14 +602,14 @@ main{max-width:1180px;margin:0 auto;padding:14px}
       <!-- MAPA VISUAL DE DOCAS SEPARADO POR ÁREA -->
       <div class="card">
         <div class="cardTitle">
-          <span><span data-t="dockBoardTitle">Mapa de Estado por Muelle (YMS en vivo)</span> <span class="tipIcon" data-tip-es="Separado por área (CD y FÁBRICA) para que nunca se mezclen muelles con el mismo número. Haz clic en una doca para filtrar exactamente esa área y ese muelle." data-tip-pt="Separado por área (CD e FÁBRICA) para nunca misturar docas com o mesmo número. Clique em uma doca para filtrar exatamente essa área e essa doca.">ⓘ</span></span>
+          <span><span data-t="dockBoardTitle">Mapa de status por doca (YMS ao vivo)</span> <span class="tipIcon" data-tip-es="Separado por área (CD, FÁBRICA y G5) para que nunca se mezclen muelles con el mismo número. Haz clic en una doca para filtrar exactamente esa área y ese muelle." data-tip-pt="Separado por área (CD, FÁBRICA e G5) para nunca misturar docas com o mesmo número. Clique em uma doca para filtrar exatamente essa área e essa doca.">ⓘ</span></span>
           <small id="dockBoardHint" style="font-weight:700;color:var(--pri);text-transform:none"></small>
         </div>
         <div class="dockLegend">
           <span><i style="background:#2563eb"></i>Em operação</span>
           <span><i style="background:#f59e0b"></i>Aguardando</span>
           <span><i style="background:#dc2626"></i>Parado</span>
-          <span><i style="background:#16a34a"></i>Concluido</span>
+          <span><i style="background:#16a34a"></i>Concluído</span>
         </div>
         <div id="dockBoard"></div>
       </div>
@@ -646,12 +656,12 @@ main{max-width:1180px;margin:0 auto;padding:14px}
       <div class="card">
         <div class="cardTitle">
           <div>
-            <span id="drillTitle">Detalle de Operaciones Filtradas</span>
+            <span id="drillTitle">Detalhe de operações filtradas</span>
             <span class="badge ok" id="drillCount" style="margin-left:6px">0</span>
             <small style="font-size:11px;font-weight:600;color:var(--mut);text-transform:none;margin-left:6px" data-t="clickRowHint">(Clic en una fila para ver resumen)</small>
           </div>
           <div class="drillTools">
-            <input id="biSearch" type="search" class="searchInput" placeholder="Buscar ID, placa, doca, vehículo o usuario...">
+            <input id="biSearch" type="search" class="searchInput" placeholder="Buscar ID, placa, doca, veículo ou usuário...">
             <button id="biExportBtn" type="button" class="btn sm sec" data-t="exportFiltered">Exportar Filtro (CSV)</button>
           </div>
         </div>
@@ -668,7 +678,7 @@ main{max-width:1180px;margin:0 auto;padding:14px}
             <label data-t="filterDate">Filtrar fecha</label>
             <input id="filterDate" type="date">
           </div>
-          <button id="exportBtn" type="button" class="btn sec" data-t="export">Descargar Excel (CSV)</button>
+          <button id="exportBtn" type="button" class="btn sec" data-t="export">Baixar Excel (CSV)</button>
         </div>
       </div>
       <div id="historyList"></div>
@@ -691,16 +701,35 @@ main{max-width:1180px;margin:0 auto;padding:14px}
     </button>
     <button type="button" class="navBtn" data-tab="tabHistory" data-roles="TODO,OPERADOR,SUPERVISOR">
       <span class="navIcon">📋</span>
-      <span data-t="nav4">Historial</span>
+      <span data-t="nav4">Histórico</span>
     </button>
   </nav>
+</div>
+
+
+<!-- CONFIRMAÇÃO ANTES DE SALVAR -->
+<div id="confirmModal" class="modalBack hidden">
+  <div class="modalCard confirmCard" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modalHead">
+      <h3 id="confirmTitle">✓ Confirmar registro</h3>
+      <button type="button" id="confirmClose" class="modalClose" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modalBody">
+      <div id="confirmSummary"></div>
+      <div id="confirmWarnings" class="confirmWarnings hidden"></div>
+      <div class="confirmActions">
+        <button type="button" id="confirmBack" class="btn">Voltar e corrigir</button>
+        <button type="button" id="confirmSave" class="btn ok">Confirmar e salvar</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL DE RESUMEN VISUAL DE OPERACIÓN -->
 <div id="opModal" class="modalBack hidden">
   <div class="modalCard" role="dialog" aria-modal="true">
     <div class="modalHead">
-      <h3 id="opModalHeader">Resumen de Operación</h3>
+      <h3 id="opModalHeader">Resumo da operação</h3>
       <button type="button" id="opModalClose" class="modalClose" aria-label="Cerrar">✕</button>
     </div>
     <div class="modalBody" id="opModalBody"></div>
@@ -711,12 +740,12 @@ main{max-width:1180px;margin:0 auto;padding:14px}
 <div id="tipPop" class="tipPop hidden"></div>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbz9Y_L23iGG7sQSlMN0cVnPFulJdGYdcjuiO0QhhwPzntrelNVw9QgNFbznJqRXeHMvcg/exec';
-const K = { session: 'docasSessionSimple', queue: 'docasQueueSimple', lang: 'docasLangSimple' };
+const K = { session: 'docasSessionSimple', queue: 'docasQueueSimple' };
 const S = {
   session: null,
   data: [],
   lastFiltered: [],
-  lang: localStorage.getItem(K.lang) || 'es',
+  lang: 'pt',
   bi: { doca: '', kpiFocus: 'ALL', showAllRows: false }
 };
 const $ = (q, r = document) => r.querySelector(q);
@@ -724,7 +753,7 @@ const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 const TXT = {
   es: {
-    sub: 'Controle de produtividade CD & Fabrica Manaus', user: 'Usuario', pass: 'Contraseña', enter: 'Entrar',
+    sub: 'Controle de produtividade CD & Fábrica Manaus', user: 'Usuario', pass: 'Contraseña', enter: 'Entrar',
     retry: 'Enviar ahora', exit: 'Salir', newReg: 'Nuevo Registro', area: 'Área / Expedição *',
     vehType: 'Tipo de Vehículo *',
     date: 'Fecha *', shift: 'Turno *', dock: 'Doca / Muelle *', op: 'Operación *',
@@ -733,13 +762,13 @@ const TXT = {
     notes: 'Observaciones', tOcup: 'Tiempo', save: 'Guardar en Sheets',
     openOps: 'En Patio / Abiertas', filterDate: 'Filtrar fecha', export: 'Descargar Excel (CSV)',
     nav1: 'Registrar', nav2: 'En Patio', nav3: 'YMS / KPIs', nav4: 'Historial',
-    biHead: 'Controle de produtividade CD & Fabrica Manaus',
+    biHead: 'Controle de produtividade CD & Fábrica Manaus',
     biSub: 'Haz clic en cualquier tarjeta, doca o barra para cruzar filtros en vivo · Toca una fila de la tabla para ver su ficha completa',
     clearF: 'Limpiar Filtros', quickRange: 'Período rápido:', rToday: 'Hoy', r7d: 'Últimos 7 días',
     rMonth: 'Este mes', rAll: 'Todo el historial', fStart: 'Data Inicio', fEnd: 'Data Fin',
     fArea: 'Área', fShift: 'Turno', fOp: 'Operación', fVeh: 'Vehículo',
-    areaCompTitle: 'Comparativa Operativa: CD vs FÁBRICA',
-    dockBoardTitle: 'Mapa de Estado por Muelle (YMS en vivo)',
+    areaCompTitle: 'Comparativo Operacional: CD vs FÁBRICA vs G5',
+    dockBoardTitle: 'Mapa de status por doca (YMS ao vivo)',
     cDaily: 'Evolución Diaria de Volumen', cDockLoad: 'Carga de Operaciones por Muelle (Área · Doca)',
     cStatus: 'Distribución por Status', cProd: 'Productividad por Operación (Vol/HH)',
     cVeh: 'Rendimiento por Tipo de Vehículo',
@@ -748,7 +777,7 @@ const TXT = {
     exportFiltered: 'Exportar Filtro (CSV)'
   },
   pt: {
-    sub: 'Controle de produtividade CD & Fabrica Manaus', user: 'Usuário', pass: 'Senha', enter: 'Entrar',
+    sub: 'Controle de produtividade CD & Fábrica Manaus', user: 'Usuário', pass: 'Senha', enter: 'Entrar',
     retry: 'Enviar agora', exit: 'Sair', newReg: 'Novo Registro', area: 'Área / Expedição *',
     vehType: 'Tipo de Veículo *',
     date: 'Data *', shift: 'Turno *', dock: 'Doca *', op: 'Operação *',
@@ -757,12 +786,12 @@ const TXT = {
     notes: 'Observações', tOcup: 'Tempo', save: 'Salvar no Sheets',
     openOps: 'No Pátio / Abertas', filterDate: 'Filtrar data', export: 'Baixar Excel (CSV)',
     nav1: 'Registrar', nav2: 'No Pátio', nav3: 'YMS / KPIs', nav4: 'Histórico',
-    biHead: 'Controle de produtividade CD & Fabrica Manaus',
+    biHead: 'Controle de produtividade CD & Fábrica Manaus',
     biSub: 'Clique em qualquer cartão, doca ou barra para cruzar filtros ao vivo · Toque em uma linha da tabela para ver o resumo completo',
     clearF: 'Limpar Filtros', quickRange: 'Período rápido:', rToday: 'Hoje', r7d: 'Últimos 7 dias',
     rMonth: 'Este mês', rAll: 'Tudo', fStart: 'Data Início', fEnd: 'Data Fim',
     fArea: 'Área', fShift: 'Turno', fOp: 'Operação', fVeh: 'Veículo',
-    areaCompTitle: 'Comparativo Operacional: CD vs FÁBRICA',
+    areaCompTitle: 'Comparativo Operacional: CD vs FÁBRICA vs G5',
     dockBoardTitle: 'Mapa de Status por Doca (YMS ao vivo)',
     cDaily: 'Evolução Diária de Volume', cDockLoad: 'Carga de Operações por Doca (Área · Doca)',
     cStatus: 'Distribuição por Status', cProd: 'Produtividade por Operação (Vol/HH)',
@@ -783,7 +812,7 @@ function addDays(baseStr, delta) {
 }
 function now() { return new Date().toTimeString().slice(0, 5); }
 function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function fmt(v, d = 2) { return (+v || 0).toLocaleString(S.lang === 'pt' ? 'pt-BR' : 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function fmt(v, d = 2) { return (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 
 /* FORMATEADOR HUMANO DE TIEMPO: Ej. 2.3333h -> "2H 20Min", 0.3333h -> "20Min" */
 function fmtHumanHours(hours) {
@@ -931,16 +960,11 @@ function calcSafeMetrics(x) {
 function tr() {
   $$('[data-t]').forEach(el => { el.textContent = TXT[S.lang][el.dataset.t] || el.textContent; });
   $$('option[data-es]').forEach(el => { el.textContent = el.dataset[S.lang]; });
-  $('#biSearch').placeholder = S.lang === 'es' ? 'Buscar ID, placa, doca, vehículo o usuario...' : 'Buscar ID, placa, doca, veículo ou usuário...';
-  document.documentElement.lang = S.lang;
+  $('#biSearch').placeholder = false ? 'Buscar ID, placa, doca, veículo ou usuário...' : 'Buscar ID, placa, doca, veículo ou usuário...';
+  document.documentElement.lang = 'pt-BR';
 }
 
-function toggleLang() {
-  S.lang = S.lang === 'es' ? 'pt' : 'es';
-  localStorage.setItem(K.lang, S.lang);
-  tr();
-  renderAll();
-}
+
 
 function toast(msg) {
   const t = $('#toast');
@@ -952,7 +976,7 @@ function toast(msg) {
 /* MODAL VISUAL DE RESUMEN DE OPERACIÓN (CON ID Y FECHA/HORA DE REGISTRO) */
 function openOpSummaryModal(x) {
   if (!x) return;
-  const es = S.lang === 'es';
+  const es = false;
   const m = calcSafeMetrics(x);
   const statusCls = x.status === 'Concluido' ? 'ok' : x.status === 'Parado' ? 'bad' : x.status === 'Em operacao' ? 'run' : '';
 
@@ -1140,7 +1164,7 @@ function enqueue(item) {
 function renderQueueBanner() {
   const n = getQueue().length;
   $('#pendingBanner').classList.toggle('hidden', !n);
-  $('#pendingCount').textContent = `${n} ${S.lang === 'es' ? 'registro(s) pendiente(s) de enviar' : 'registro(s) pendente(s)'}`;
+  $('#pendingCount').textContent = `${n} ${false ? 'registro(s) pendiente(s) de enviar' : 'registro(s) pendente(s)'}`;
 }
 
 async function retryQueue() {
@@ -1157,7 +1181,7 @@ async function retryQueue() {
   }
   saveQueue(left);
   if (!left.length) {
-    toast(S.lang === 'es' ? 'Pendientes enviados' : 'Pendências enviadas');
+    toast(false ? 'Pendientes enviados' : 'Pendências enviadas');
     await loadData();
   }
 }
@@ -1205,29 +1229,89 @@ function signOut(call = true) {
   $('#loginPass').value = '';
 }
 
-async function handleSave(e) {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const btn = $('#saveBtn');
-  btn.disabled = true;
+let pendingCreatePayload = null;
 
+function createPayloadFromForm(f) {
   const p = Object.fromEntries(new FormData(f).entries());
   p.action = 'create';
   p.requestId = uid();
-  p.doca = p.doca.trim().toUpperCase();
-  p.placa = p.placa.replace(/\s/g, '').toUpperCase();
+  p.doca = (p.doca || '').trim().toUpperCase();
+  p.placa = (p.placa || '').replace(/\s/g, '').toUpperCase();
   p.vehiculo = (p.vehiculo || 'CNTRN').trim().toUpperCase();
   p.clientCreatedAt = `${today()} ${now()}`;
+  return p;
+}
 
+function calcPreview(p) {
+  if (!p.inicio || !p.fim) return { min: 0, hh: 0, prod: 0 };
+  const a = p.inicio.split(':').map(Number), b = p.fim.split(':').map(Number);
+  let min = b[0] * 60 + b[1] - (a[0] * 60 + a[1]);
+  if (min < 0) min += 1440;
+  const hh = (min / 60) * (+p.colaboradores || 0);
+  return { min, hh, prod: hh > 0 && p.volume !== '' ? (+p.volume / hh) : 0 };
+}
+
+function openCreateConfirmation(p) {
+  const m = calcPreview(p);
+  const areaLabel = p.expedicao === 'FABRICA' ? 'FÁBRICA' : p.expedicao;
+  const items = [
+    ['Data', p.data, true], ['Turno', p.turno, false], ['Doca', p.doca, true],
+    ['Operação', p.operacao, false], ['Placa / Veículo', `${p.placa} · ${p.vehiculo}`, true],
+    ['Status', p.status, false], ['Início', p.inicio || '—', true], ['Fim', p.fim || '—', true],
+    ['Pessoas', p.colaboradores, false], ['Volume', p.volume || '0', true],
+    ['Tempo total', m.min ? fmtHumanMinutes(m.min) : '—', false],
+    ['Horas-homem', m.hh ? `${fmt(m.hh)} HH` : '—', false],
+    ['Produtividade', m.prod ? `${fmt(m.prod)} Vol/HH` : '—', false],
+    ['Observações', p.observacoes || 'Sem observações', false, true]
+  ];
+  $('#confirmSummary').innerHTML = `
+    <div class="confirmHero"><div><small>Centro operacional</small><br><strong>Revise antes de salvar</strong></div><span class="centerBadge center-${esc(p.expedicao)}">${esc(areaLabel)}</span></div>
+    <div class="confirmGrid">${items.map(([label,value,important,wide]) => `<div class="confirmItem ${important ? 'important' : ''} ${wide ? 'confirmWide' : ''}"><span>${esc(label)}</span><strong>${esc(String(value ?? '—'))}</strong></div>`).join('')}</div>`;
+  const warnings = [];
+  if (p.fim && m.min === 0) warnings.push('⚠ O horário de fim é igual ao horário de início.');
+  if (+p.colaboradores <= 0) warnings.push('⚠ A quantidade de pessoas deve ser maior que zero.');
+  if ((p.status === 'Concluido' || p.status === 'Concluído') && +p.volume <= 0) warnings.push('⚠ Operação concluída com volume zerado. Confirme se está correto.');
+  if (m.min > 720) warnings.push('⚠ A duração calculada ultrapassa 12 horas. Revise os horários.');
+  $('#confirmWarnings').innerHTML = warnings.map(x => `<div>${x}</div>`).join('');
+  $('#confirmWarnings').classList.toggle('hidden', !warnings.length);
+  $('#confirmModal').classList.remove('hidden');
+  $('#confirmSave').focus();
+}
+
+function closeCreateConfirmation() {
+  $('#confirmModal').classList.add('hidden');
+  pendingCreatePayload = null;
+  $('#saveBtn').disabled = false;
+}
+
+async function handleSave(e) {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (!f.reportValidity()) return;
+  const p = createPayloadFromForm(f);
+  if (!p.expedicao) { toast('Selecione o centro operacional.'); f.expedicao.focus(); return; }
+  pendingCreatePayload = p;
+  openCreateConfirmation(p);
+}
+
+async function confirmCreate() {
+  if (!pendingCreatePayload) return;
+  const p = pendingCreatePayload;
+  const f = $('#newForm');
+  const btn = $('#confirmSave');
+  btn.disabled = true;
+  btn.textContent = 'Salvando...';
   try {
     const r = await api('POST', { ...p, token: S.session.token });
     if (r.status !== 'ok') throw Object.assign(new Error(r.message), { functional: true });
-    toast(r.message);
-    const keep = { data: p.data, turno: p.turno, expedicao: p.expedicao, vehiculo: p.vehiculo };
+    toast(r.message || 'Registro salvo com sucesso.');
+    $('#confirmModal').classList.add('hidden');
+    pendingCreatePayload = null;
+    const keep = { data: p.data, turno: p.turno, vehiculo: p.vehiculo };
     f.reset();
     f.data.value = keep.data;
     f.turno.value = keep.turno;
-    f.expedicao.value = keep.expedicao;
+    f.expedicao.value = '';
     f.vehiculo.value = keep.vehiculo;
     f.colaboradores.value = '1';
     updateFormRules();
@@ -1236,12 +1320,16 @@ async function handleSave(e) {
   } catch (err) {
     if (!err.functional) {
       enqueue({ requestId: p.requestId, payload: p });
-      toast(S.lang === 'es' ? 'Sin internet: guardado en el celular' : 'Sem internet: salvo no celular');
+      toast('Sem internet: registro salvo no celular para sincronização.');
+      $('#confirmModal').classList.add('hidden');
+      pendingCreatePayload = null;
     } else {
       toast(err.message);
     }
   } finally {
     btn.disabled = false;
+    btn.textContent = 'Confirmar e salvar';
+    $('#saveBtn').disabled = false;
   }
 }
 
@@ -1263,7 +1351,7 @@ function renderYard() {
           </div>
         </div>
         <div class="opMeta">${esc(x.data)} · ${esc(x.turno)} · ${esc(x.operacao)} · ${x.colaboradores} pers. · Inicio: <b>${esc(x.inicio)}</b></div>
-        <button type="button" class="btn sm sec toggleClose">${S.lang === 'es' ? 'Finalizar / Actualizar' : 'Finalizar / Atualizar'}</button>
+        <button type="button" class="btn sm sec toggleClose">${false ? 'Finalizar / Actualizar' : 'Finalizar / Atualizar'}</button>
         <form class="closeBox hidden" data-row="${x.rowId}">
           <div class="row2">
             <div class="field"><label>Fim *</label><input name="fim" type="time" value="${now()}" required></div>
@@ -1272,12 +1360,12 @@ function renderYard() {
           <div class="row2">
             <div class="field"><label>Status *</label>
               <select name="status">
-                <option value="Concluido">Concluido</option>
+                <option value="Concluido">Concluído</option>
                 <option value="Parado">Parado</option>
                 <option value="Aguardando">Aguardando</option>
               </select>
             </div>
-            <div class="field"><label>${S.lang === 'es' ? 'Vehículo' : 'Veículo'}</label>
+            <div class="field"><label>${false ? 'Vehículo' : 'Veículo'}</label>
               <select name="vehiculo">
                 ${['CNTRN', 'CARRETA', 'TRUCK', 'BAU', 'VUC', 'OUTRO'].map(v => `<option value="${v}" ${(x.vehiculo || 'CNTRN') === v ? 'selected' : ''}>${v}</option>`).join('')}
               </select>
@@ -1285,11 +1373,11 @@ function renderYard() {
           </div>
           <div class="field"><label>Motivo</label><input name="motivo" value="${esc(x.motivo)}"></div>
           <div class="field"><label>Observações</label><input name="observacoes" value="${esc(x.observacoes)}"></div>
-          <button type="submit" class="btn full ok">${S.lang === 'es' ? 'Confirmar cierre' : 'Confirmar fechamento'}</button>
+          <button type="submit" class="btn full ok">${false ? 'Confirmar cierre' : 'Confirmar fechamento'}</button>
         </form>
       </div>
     `;
-  }).join('') || `<div class="card" style="text-align:center;color:var(--mut)">${S.lang === 'es' ? 'No hay camiones abiertos en patio.' : 'Nenhum veículo aberto no pátio.'}</div>`;
+  }).join('') || `<div class="card" style="text-align:center;color:var(--mut)">${false ? 'No hay camiones abiertos en patio.' : 'Nenhum veículo aberto no pátio.'}</div>`;
 }
 
 async function handleCloseOp(e) {
@@ -1315,7 +1403,7 @@ async function handleCloseOp(e) {
   } catch (err) {
     if (!err.functional) {
       enqueue({ requestId: p.requestId, payload: p });
-      toast(S.lang === 'es' ? 'Sin internet: cierre guardado en cola' : 'Sem internet: salvo na fila');
+      toast(false ? 'Sin internet: cierre guardado en cola' : 'Sem internet: salvo na fila');
     } else {
       toast(err.message);
     }
@@ -1370,7 +1458,7 @@ function setKpiFocus(mode) {
 }
 
 function renderActiveFilterChips() {
-  const es = S.lang === 'es';
+  const es = false;
   const chips = [];
   if ($('#kDateStart').value) chips.push({ lbl: `${es ? 'Desde' : 'De'}: ${$('#kDateStart').value}`, clear: () => { $('#kDateStart').value = ''; } });
   if ($('#kDateEnd').value) chips.push({ lbl: `${es ? 'Hasta' : 'Até'}: ${$('#kDateEnd').value}`, clear: () => { $('#kDateEnd').value = ''; } });
@@ -1397,7 +1485,7 @@ function renderActiveFilterChips() {
 }
 
 function renderBarsHTML(items, activeVal, attrA, attrB, colorClass = '', formatterFn = null) {
-  if (!items.length) return `<div style="color:var(--mut);font-size:13px;text-align:center;padding:12px 0">${S.lang === 'es' ? 'Sin datos para este filtro' : 'Sem dados para este filtro'}</div>`;
+  if (!items.length) return `<div style="color:var(--mut);font-size:13px;text-align:center;padding:12px 0">${false ? 'Sin datos para este filtro' : 'Sem dados para este filtro'}</div>`;
   const max = Math.max(1, ...items.map(x => x.val));
   return items.map(it => {
     const pct = Math.min(100, Math.round((it.val / max) * 100));
@@ -1493,7 +1581,7 @@ function renderKpis() {
   const avgCycleMin = timedList.length ? (timedList.reduce((s, x) => s + x.m.tempo, 0) / timedList.length) * 60 : 0;
   const effPct = totalTempo > 0 ? Math.max(0, (effectiveHours / totalTempo) * 100) : 100;
 
-  const es = S.lang === 'es';
+  const es = false;
   const focus = S.bi.kpiFocus;
 
   $('#kpiCards').innerHTML = `
@@ -1574,7 +1662,7 @@ function renderKpis() {
     card.onclick = () => setKpiFocus(card.dataset.focus);
   });
 
-  // COMPARATIVA OPERATIVA CD VS FÁBRICA
+  // COMPARATIVA OPERATIVA CD VS FÁBRICA VS G5
   const areaBase = S.data.filter(x =>
     (!fStart || x.data >= fStart) &&
     (!fEnd || x.data <= fEnd) &&
@@ -1585,7 +1673,7 @@ function renderKpis() {
     (!fDoca || x.doca === fDoca)
   ).map(x => ({ ...x, m: calcSafeMetrics(x) }));
 
-  $('#areaCompBox').innerHTML = ['CD', 'FABRICA'].map(ar => {
+  $('#areaCompBox').innerHTML = ['CD', 'FABRICA', 'G5'].map(ar => {
     const sub = areaBase.filter(x => x.expedicao === ar);
     const v = sub.reduce((s, x) => s + x.m.vol, 0);
     const h = sub.reduce((s, x) => s + x.m.hh, 0);
@@ -1618,7 +1706,7 @@ function renderKpis() {
     };
   });
 
-  // MAPA VISUAL DE DOCAS SEPARADO POR ÁREA (CD vs FÁBRICA)
+  // MAPA VISUAL DE DOCAS SEPARADO POR ÁREA (CD vs FÁBRICA vs G5)
   const dockMap = {};
   S.data.filter(x => (!fStart || x.data >= fStart) && (!fEnd || x.data <= fEnd) && (!fArea || x.expedicao === fArea)).forEach(x => {
     const area = x.expedicao || 'CD';
@@ -1638,7 +1726,8 @@ function renderKpis() {
     $('#dockBoard').innerHTML = renderDockTilesHTML(allDocks, fArea, fDoca);
   } else {
     const cdDocks = allDocks.filter(d => d.area === 'CD');
-    const fabDocks = allDocks.filter(d => d.area !== 'CD');
+    const fabDocks = allDocks.filter(d => d.area === 'FABRICA');
+    const g5Docks = allDocks.filter(d => d.area === 'G5');
     let htmlGroups = '';
     if (cdDocks.length) {
       htmlGroups += `
@@ -1653,6 +1742,14 @@ function renderKpis() {
         <div class="dockGroup">
           <div class="dockGroupTitle">🏭 ${es ? 'Muelles FÁBRICA' : 'Docas FÁBRICA'} <span class="badge">${fabDocks.length}</span></div>
           ${renderDockTilesHTML(fabDocks, fArea, fDoca)}
+        </div>
+      `;
+    }
+    if (g5Docks.length) {
+      htmlGroups += `
+        <div class="dockGroup">
+          <div class="dockGroupTitle">🏭 Docas G5 <span class="badge run">${g5Docks.length}</span></div>
+          ${renderDockTilesHTML(g5Docks, fArea, fDoca)}
         </div>
       `;
     }
@@ -1815,7 +1912,7 @@ function renderKpis() {
 
   // 8. TABLA DRILL-DOWN (ID fijo como primera columna + Fecha/Hora de guardado)
   let drill = enriched.slice().reverse();
-  let titleTxt = es ? 'Detalle de Operaciones Filtradas' : 'Detalhe de Operações Filtradas';
+  let titleTxt = es ? 'Detalhe de operações filtradas' : 'Detalhe de Operações Filtradas';
 
   if (focus === 'TOP_PROD') {
     drill = drill.slice().sort((a, b) => b.m.prod - a.m.prod);
@@ -1946,7 +2043,7 @@ function renderHistory() {
         </div>
       </div>
     `;
-  }).join('') || `<div class="card" style="text-align:center;color:var(--mut)">${S.lang === 'es' ? 'Sin registros para esta fecha.' : 'Sem registros para esta data.'}</div>`;
+  }).join('') || `<div class="card" style="text-align:center;color:var(--mut)">${false ? 'Sin registros para esta fecha.' : 'Sem registros para esta data.'}</div>`;
 
   $$('#historyList .opCard').forEach(card => {
     card.onclick = () => openOpSummaryModal(list[+card.dataset.hidx]);
@@ -2041,15 +2138,20 @@ $('#reasonQuickChips').onclick = e => {
 $('#opModalClose').onclick = closeOpSummaryModal;
 $('#opModal').onclick = e => { if (e.target.id === 'opModal') closeOpSummaryModal(); };
 
-$('#loginLang').onclick = $('#langBtn').onclick = toggleLang;
+
 $('#logoutBtn').onclick = () => signOut(true);
-$('#refreshBtn').onclick = () => loadData().then(() => toast(S.lang === 'es' ? 'Actualizado' : 'Atualizado')).catch(e => toast(e.message));
+$('#refreshBtn').onclick = () => loadData().then(() => toast(false ? 'Actualizado' : 'Atualizado')).catch(e => toast(e.message));
 $('#retryBtn').onclick = retryQueue;
 $('#btnInterno').onclick = () => { $('#newForm').placa.value = 'INTERNO'; };
 $$('.nowBtn').forEach(b => b.onclick = () => { b.previousElementSibling.value = now(); updateLiveMetrics(); });
 $('#newForm').oninput = updateLiveMetrics;
 $('#newForm').status.onchange = updateFormRules;
 $('#newForm').onsubmit = handleSave;
+$('#confirmSave').onclick = confirmCreate;
+$('#confirmBack').onclick = closeCreateConfirmation;
+$('#confirmClose').onclick = closeCreateConfirmation;
+$('#confirmModal').onclick = e => { if (e.target.id === 'confirmModal') closeCreateConfirmation(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#confirmModal').classList.contains('hidden')) closeCreateConfirmation(); });
 $('#bottomNav').onclick = e => { const b = e.target.closest('.navBtn'); if (b) showTab(b.dataset.tab); };
 $('#yardList').onclick = e => { if (e.target.matches('.toggleClose')) e.target.nextElementSibling.classList.toggle('hidden'); };
 $('#yardList').onsubmit = handleCloseOp;
